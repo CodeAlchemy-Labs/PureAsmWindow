@@ -56,7 +56,7 @@ choco install nasm qemu
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/CodeWithBotinaOficial/PureAsmWindow.git
+git clone https://github.com/CodeAlchemy-Labs/PureAsmWindow.git
 cd PureAsmWindow
 
 # Compilar y ejecutar
