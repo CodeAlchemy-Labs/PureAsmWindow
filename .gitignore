@@ -1,0 +1,29 @@
+# Archivos generados por ensamblador y linker
+*.bin
+*.o
+*.obj
+*.lst
+*.map
+
+# Imágenes de disco y de emulador
+*.img
+*.iso
+*.flp
+
+# Logs y salidas de emulador
+qemu.log
+*.log
+
+# Archivos de backup y temporales
+*~
+*.bak
+*.swp
+*.swo
+
+# Directorios de construcción
+build/
+dist/
+output/
+
+# Archivos específicos de este proyecto (si los generas)
+pure_window.bin
