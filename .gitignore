@@ -1,29 +1,94 @@
-# Archivos generados por ensamblador y linker
+# ========================================
+# Archivos generados por ensamblador
+# ========================================
 *.bin
 *.o
 *.obj
 *.lst
 *.map
+*.sym
 
-# Imágenes de disco y de emulador
+# ========================================
+# Imágenes de disco y emulador
+# ========================================
 *.img
 *.iso
 *.flp
+*.vdi
+*.vmdk
+*.qcow2
 
+# ========================================
 # Logs y salidas de emulador
+# ========================================
 qemu.log
 *.log
+debug.log
 
+# ========================================
 # Archivos de backup y temporales
+# ========================================
 *~
 *.bak
 *.swp
 *.swo
+*.tmp
+*.temp
 
+# ========================================
 # Directorios de construcción
+# ========================================
 build/
 dist/
 output/
+bin/
+obj/
 
-# Archivos específicos de este proyecto (si los generas)
+# ========================================
+# IDEs y editores
+# ========================================
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# ========================================
+# Sistema operativo
+# ========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+*.sw[a-z]
+*~
+.project
+.cproject
+.classpath
+
+# ========================================
+# Archivos específicos del proyecto
+# ========================================
 pure_window.bin
+boot.bin
+kernel.bin
+pure_window.img
+
+# ========================================
+# Python y herramientas
+# ========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+dist/
+build/
+
+# ========================================
+# Node (si usas herramientas Node)
+# ========================================
+node_modules/
+npm-debug.log
+yarn-error.log
