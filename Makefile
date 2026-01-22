@@ -1,32 +1,27 @@
-# Makefile para PureAsmWindow - Fase 2
+# Makefile para bootloader de dos etapas
 ASM=nasm
 EMULATOR=qemu-system-x86_64
-IMG=pure_window.bin
-FLAGS=-f bin
-QEMU_FLAGS=-drive format=raw,file=$(IMG) -monitor stdio
+BOOT_BIN=boot.bin
+KERNEL_BIN=kernel.bin
+IMG=pure_window.img
 
-all: build run
+all: clean build run
 
 build:
-	@echo "Ensamblando bootloader (Fase 2: Modo Grafico)..."
-	$(ASM) $(FLAGS) src/boot.asm -o $(IMG)
-	@echo "Tamaño de la imagen: $$(stat -c%s $(IMG)) bytes"
+	@echo "Ensamblando bootloader..."
+	$(ASM) -f bin src/boot.asm -o $(BOOT_BIN)
+	@echo "Ensamblando kernel..."
+	$(ASM) -f bin src/kernel.asm -o $(KERNEL_BIN)
+	@echo "Creando imagen de disco..."
+	dd if=/dev/zero of=$(IMG) bs=512 count=2880
+	dd if=$(BOOT_BIN) of=$(IMG) conv=notrunc
+	dd if=$(KERNEL_BIN) of=$(IMG) seek=1 conv=notrunc
 
 run:
-	@echo "Ejecutando en QEMU (Ctrl+Alt+G para salir)..."
-	$(EMULATOR) $(QEMU_FLAGS)
-
-debug:
-	@echo "Iniciando en modo debug..."
-	$(EMULATOR) $(QEMU_FLAGS) -s -S &
+	@echo "Ejecutando en QEMU..."
+	$(EMULATOR) -drive format=raw,file=$(IMG) -monitor stdio
 
 clean:
-	rm -f $(IMG) *.o *.lst
+	rm -f $(BOOT_BIN) $(KERNEL_BIN) $(IMG)
 
-info:
-	@echo "=== PureAsmWindow Fase 2 ==="
-	@echo "Modo: VGA 13h (320x200, 256 colores)"
-	@echo "Contenido: Ventana con degradado, boton y texto"
-	@echo "Make targets: all, build, run, debug, clean"
-
-.PHONY: all build run debug clean info
+.PHONY: all build run clean
